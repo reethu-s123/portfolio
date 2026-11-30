@@ -1,7 +1,8 @@
 import React from 'react'
 import Layout from './components/Layout'
 import ThreeScene from './components/ThreeScene'
-import { bio, projects } from './data/content'
+import { bio } from './data/content'
+import { allProjects, internship, publications } from './data/portfolioExtras'
 
 export default function App(){
   return (
@@ -18,84 +19,67 @@ export default function App(){
               <a href="#contact" className="btn btn-neon-secondary">GET IN TOUCH</a>
             </div>
             <div className="hero-social">
-              <a className="social-link neon-link" href="#">GitHub</a>
+              <a className="social-link neon-link" href="https://github.com/reethu-s123" target="_blank" rel="noreferrer">GitHub</a>
             </div>
           </div>
-          <div className="hero-visual">
-            <ThreeScene />
-          </div>
+          <div className="hero-visual"><ThreeScene /></div>
         </div>
       </header>
 
       <main>
         <section id="about" className="about container">
-          <div className="section-header">
-            <h2 className="section-title">[ ABOUT ME ]</h2>
-            <div className="glitch-line"></div>
-          </div>
+          <div className="section-header"><h2 className="section-title">[ ABOUT ME ]</h2><div className="glitch-line"></div></div>
           <div className="about-grid">
-            <div className="about-card neon-border-cyan">
-              <h3>Professional Summary</h3>
-              <p>{bio.summary}</p>
-            </div>
-            <div className="about-card neon-border-magenta">
-              <h3>Core Skills</h3>
-              <ul>
-                {bio.skills.map(s => <li key={s}>{s}</li>)}
-              </ul>
-            </div>
-            <div className="about-card neon-border-green">
-              <h3>Education</h3>
-              <p>{bio.education}</p>
-            </div>
+            <div className="about-card neon-border-cyan"><h3>Professional Summary</h3><p>{bio.summary}</p></div>
+            <div className="about-card neon-border-magenta"><h3>Core Skills</h3><ul>{bio.skills.map(s => <li key={s}>{s}</li>)}</ul></div>
+            <div className="about-card neon-border-green"><h3>Education</h3><p>{bio.education}</p></div>
           </div>
         </section>
 
         <section id="projects" className="projects container">
-          <div className="section-header">
-            <h2 className="section-title">[ PROJECTS & INNOVATIONS ]</h2>
-            <div className="glitch-line"></div>
-          </div>
+          <div className="section-header"><h2 className="section-title">[ PROJECTS & INNOVATIONS ]</h2><div className="glitch-line"></div></div>
           <div className="projects-grid">
-            {projects.map(p => (
+            {allProjects.map(p => (
               <article className="project-card neon-border-cyan" key={p.title}>
-                <div className="project-header">
-                  <h3>{p.title}</h3>
-                </div>
+                <div className="project-header"><h3>{p.title}</h3></div>
                 <p className="project-description">{p.description}</p>
-                <div className="project-tech">
-                  {p.tech.map(t => <span className="tech-tag neon-cyan" key={t}>{t}</span>)}
-                </div>
+                <div className="project-tech">{p.tech.map(t => <span className="tech-tag neon-cyan" key={t}>{t}</span>)}</div>
+                {'url' in p && <a className="portfolio-link" href={p.url} target="_blank" rel="noreferrer">View repository ↗</a>}
               </article>
             ))}
           </div>
         </section>
 
-        <section id="contact" className="contact container">
-          <div className="section-header">
-            <h2 className="section-title">[ INITIATE CONTACT ]</h2>
-            <div className="glitch-line"></div>
+        <section id="publications" className="portfolio-section container">
+          <div className="section-header"><h2 className="section-title">[ PUBLICATIONS ]</h2><div className="glitch-line"></div></div>
+          <div className="portfolio-card-grid">
+            {publications.map(p => <article className="portfolio-card neon-border-magenta" key={p.title}>
+              <p className="portfolio-meta">{p.venue} · {p.date}</p>
+              <h3>{p.title}</h3><p>{p.description}</p>
+              <a className="portfolio-link" href={p.url} target="_blank" rel="noreferrer">{p.linkLabel} ↗</a>
+            </article>)}
           </div>
+        </section>
+
+        <section id="internship" className="portfolio-section container">
+          <div className="section-header"><h2 className="section-title">[ INTERNSHIP ]</h2><div className="glitch-line"></div></div>
+          <article className="portfolio-card neon-border-green">
+            <p className="portfolio-meta">{internship.organization} · {internship.dates}</p>
+            <h3>{internship.title}</h3><p>{internship.description}</p>
+            <div className="project-tech">{internship.tech.map(t => <span className="tech-tag neon-cyan" key={t}>{t}</span>)}</div>
+          </article>
+        </section>
+
+        <section id="contact" className="contact container">
+          <div className="section-header"><h2 className="section-title">[ INITIATE CONTACT ]</h2><div className="glitch-line"></div></div>
           <div className="contact-grid">
-            <div className="contact-card neon-border-cyan">
-              <h3>EMAIL</h3>
-              <p>reethushivkumarth@gmail.com</p>
-              <a href="mailto:reethushivkumarth@gmail.com" className="contact-btn neon-cyan">SEND MESSAGE</a>
-            </div>
-            <div className="contact-card neon-border-magenta">
-              <h3>RESUME</h3>
-              <p>Download My CV</p>
-              <a href="#" download className="contact-btn neon-magenta">DOWNLOAD CV</a>
-            </div>
+            <div className="contact-card neon-border-cyan"><h3>EMAIL</h3><p>reethushivkumarth@gmail.com</p><a href="mailto:reethushivkumarth@gmail.com" className="contact-btn neon-cyan">SEND MESSAGE</a></div>
+            <div className="contact-card neon-border-magenta"><h3>RESUME</h3><p>Download My CV</p><a href="#" download className="contact-btn neon-magenta">DOWNLOAD CV</a></div>
           </div>
         </section>
       </main>
 
-      <footer className="footer">
-        <div className="container">
-          <p className="footer-text">© 2026 REETHU.DEV | CRAFTED WITH CODE & INNOVATION</p>
-        </div>
-      </footer>
+      <footer className="footer"><div className="container"><p className="footer-text">© 2026 REETHU.DEV | CRAFTED WITH CODE & INNOVATION</p></div></footer>
     </Layout>
   )
 }

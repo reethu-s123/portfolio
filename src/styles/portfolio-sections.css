@@ -1,0 +1,10 @@
+/* Additional content sections */
+.portfolio-section{padding:80px 0}
+.portfolio-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.portfolio-card{padding:1.5rem;border-radius:8px;background:var(--panel);margin-bottom:1.25rem}
+.portfolio-card h3{line-height:1.4;margin-top:.4rem}
+.portfolio-card p,.portfolio-meta{color:var(--muted);line-height:1.7}
+.portfolio-meta{font-size:.9rem}
+.portfolio-link{display:inline-block;margin-top:1rem;color:var(--accent);font-weight:700;text-decoration:none}
+.portfolio-link:hover{text-decoration:underline}
+.project-card{height:100%}
