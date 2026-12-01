@@ -1,16 +1,58 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#071028" />
-    <meta name="description" content="Reethu S — ServiceNow developer, AI architect, researcher, and software developer." />
-    <title>Reethu S — Developer & AI Researcher</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="preload" as="image" href="/assets/avatar.png" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071028">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>Reethu S — Developer & AI Researcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap">
+  <style>
+    :root{--bg:#071028;--panel:#0e1a32;--cyan:#2dd4bf;--indigo:#6366f1;--pink:#ec4899;--text:#e6eef8;--muted:#94a3b8}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Montserrat,sans-serif}a{color:inherit}
+    .nav{position:sticky;top:0;z-index:1000;background:rgba(6,12,28,.94);border-bottom:1px solid rgba(45,212,191,.12);backdrop-filter:blur(10px)}.nav-inner{max-width:1200px;margin:auto;height:70px;padding:0 20px;display:flex;align-items:center;justify-content:space-between}.brand{font-family:'Space Mono',monospace;text-decoration:none;font-weight:700}.brand span{color:var(--cyan)}.nav-links{display:flex;gap:18px;list-style:none;margin:0;padding:0}.nav-links a{text-decoration:none;color:var(--muted);font-size:.82rem;font-weight:700}.nav-links a:hover{color:var(--cyan)}
+    .container{max-width:1200px;margin:auto;padding:80px 20px}.hero{min-height:520px;display:flex;align-items:center;background:radial-gradient(circle at 80% 30%,rgba(99,102,241,.18),transparent 32%)}.hero-inner{display:grid;grid-template-columns:1.25fr .75fr;align-items:center}.tag{color:var(--cyan);font-family:'Space Mono',monospace;font-size:.85rem}.hero h1{font-size:clamp(3rem,8vw,5.5rem);margin:.25rem 0}.hero h1 span{color:var(--cyan)}.hero h2{color:var(--indigo);letter-spacing:1px}.hero p{max-width:650px;color:var(--muted);line-height:1.8}.buttons{display:flex;gap:12px;margin-top:24px}.btn{padding:12px 18px;border:1px solid var(--cyan);border-radius:8px;text-decoration:none;font-weight:800}.btn.secondary{border-color:var(--indigo);color:#a5b4fc}.orb{width:240px;height:240px;margin:auto;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--indigo));box-shadow:0 0 80px rgba(45,212,191,.25);display:grid;place-items:center;font-size:4rem}
+    .header{text-align:center;margin-bottom:42px}.header h2{font-family:'Space Mono',monospace}.header-line{width:80px;height:2px;margin:auto;background:linear-gradient(90deg,var(--cyan),var(--pink))}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.card{background:var(--panel);border:1px solid rgba(45,212,191,.16);border-radius:12px;padding:22px;display:flex;flex-direction:column}.card h3{margin:8px 0 12px;line-height:1.35}.card p{color:var(--muted);line-height:1.7}.card a{margin-top:auto}.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.tag-pill{border:1px solid rgba(45,212,191,.22);border-radius:999px;padding:6px 9px;color:var(--cyan);font-size:.72rem;font-weight:700}.link{color:var(--cyan);text-decoration:none;font-weight:800}.meta{color:var(--indigo)!important;font-size:.82rem;font-weight:700}.feature{margin-bottom:20px}.feature h3{font-size:1.35rem}.internship{border-left:4px solid var(--cyan)}footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid rgba(148,163,184,.12)}
+    @media(max-width:900px){.nav-links{display:none}.hero-inner{grid-template-columns:1fr}.orb{display:none}.grid{grid-template-columns:1fr}.hero h1{font-size:3.2rem}.container{padding:64px 20px}}
+  </style>
+</head>
+<body>
+  <nav class="nav"><div class="nav-inner"><a class="brand" href="#home"><span>&lt;/&gt;</span> REETHU.DEV</a><ul class="nav-links"><li><a href="#home">HOME</a></li><li><a href="#about">ABOUT</a></li><li><a href="#projects">PROJECTS</a></li><li><a href="#publications">PUBLICATIONS</a></li><li><a href="#internship">INTERNSHIP</a></li><li><a href="#contact">CONTACT</a></li></ul></div></nav>
+
+  <header id="home" class="hero"><div class="container hero-inner" style="padding-top:40px;padding-bottom:40px"><div><div class="tag">[ WELCOME TO THE FUTURE ]</div><h1>REETHU <span>S</span></h1><h2>SERVICENOW DEVELOPER &amp; AI ARCHITECT</h2><p>Enthusiastic MCA graduate with hands-on experience in ServiceNow development and AI-driven software systems, focused on scalable automation and practical research solutions.</p><div class="buttons"><a class="btn" href="#projects">EXPLORE WORK</a><a class="btn secondary" href="#contact">GET IN TOUCH</a></div></div><div class="orb">&lt;/&gt;</div></div></header>
+
+  <main>
+    <section id="about"><div class="container"><div class="header"><h2>[ ABOUT ME ]</h2><div class="header-line"></div></div><div class="grid"><article class="card"><h3>Professional Summary</h3><p>MCA student and developer specializing in ServiceNow ITSM, Python, machine learning, AI applications, and modern web development.</p></article><article class="card"><h3>Core Skills</h3><p>ServiceNow · App Engine Studio · Python · Java · JavaScript · Machine Learning · PyTorch · Flask · GitHub · MySQL</p></article><article class="card"><h3>Education</h3><p>MCA — GM University, Davanagere<br>BCA — Bapuji Institute of Hi-Tech Education</p></article></div></div></section>
+
+    <section id="projects"><div class="container"><div class="header"><h2>[ PROJECTS &amp; INNOVATIONS ]</h2><div class="header-line"></div></div><div class="grid">
+      <article class="card"><h3>Social Media Sentiment Analysis</h3><p>Sentiment analysis system for social media data.</p><div class="tags"><span class="tag-pill">Python</span></div><a class="link" href="https://github.com/reethu-s123/Social-Media-Sentiment-Analysis" target="_blank">View repository ↗</a></article>
+      <article class="card"><h3>FleetOps</h3><p>Fleet operations application and implementation.</p><div class="tags"><span class="tag-pill">Python</span></div><a class="link" href="https://github.com/reethu-s123/fleetops" target="_blank">View repository ↗</a></article>
+      <article class="card"><h3>AqueHealth</h3><p>Health-focused application built with a TypeScript stack.</p><div class="tags"><span class="tag-pill">TypeScript</span></div><a class="link" href="https://github.com/reethu-s123/AqueHealth" target="_blank">View repository ↗</a></article>
+      <article class="card"><h3>Aether</h3><p>TypeScript application and software project.</p><div class="tags"><span class="tag-pill">TypeScript</span></div><a class="link" href="https://github.com/reethu-s123/Aether" target="_blank">View repository ↗</a></article>
+      <article class="card"><h3>GraphRAG</h3><p>A modular graph-based Retrieval-Augmented Generation system.</p><div class="tags"><span class="tag-pill">RAG</span><span class="tag-pill">Graph AI</span></div><a class="link" href="https://github.com/reethu-s123/graphrag" target="_blank">View repository ↗</a></article>
+      <article class="card"><h3>Deep Learning Weed Detection</h3><p>ResNet-18 weed detection and soybean crop classification with explainability.</p><div class="tags"><span class="tag-pill">Python</span><span class="tag-pill">PyTorch</span><span class="tag-pill">Flask</span></div><a class="link" href="https://github.com/reethu-s123/weeddetection" target="_blank">View repository ↗</a></article>
+      <article class="card"><h3>Study Assistant</h3><p>AI-assisted study and learning application.</p><div class="tags"><span class="tag-pill">Python</span></div><a class="link" href="https://github.com/reethu-s123/study_assistant" target="_blank">View repository ↗</a></article>
+      <article class="card"><h3>QuizMatrix</h3><p>Interactive quiz and learning platform.</p><div class="tags"><span class="tag-pill">HTML</span><span class="tag-pill">JavaScript</span></div><a class="link" href="https://github.com/reethu-s123/QuizMatrix" target="_blank">View repository ↗</a></article>
+      <article class="card"><h3>RAG Chatbot</h3><p>Retrieval-Augmented Generation chatbot project.</p><div class="tags"><span class="tag-pill">RAG</span><span class="tag-pill">NLP</span></div><a class="link" href="https://github.com/reethu-s123/RAG-CHATBOT" target="_blank">View repository ↗</a></article>
+      <article class="card"><h3>Multi-Agent IT Service Desk</h3><p>IT service desk project using a multi-agent approach.</p><div class="tags"><span class="tag-pill">Python</span><span class="tag-pill">AI Agents</span></div><a class="link" href="https://github.com/reethu-s123/Multi-Agent-IT-Service-Desk" target="_blank">View repository ↗</a></article>
+      <article class="card"><h3>CommBank Server</h3><p>Server-side application repository.</p><div class="tags"><span class="tag-pill">Backend</span></div><a class="link" href="https://github.com/reethu-s123/CommBank-Server" target="_blank">View repository ↗</a></article>
+      <article class="card"><h3>Federated ML Healthcare</h3><p>Privacy-focused federated machine learning for healthcare.</p><div class="tags"><span class="tag-pill">Python</span><span class="tag-pill">Federated Learning</span></div><a class="link" href="https://github.com/reethu-s123/federated-ml-healthcare" target="_blank">View repository ↗</a></article>
+      <article class="card"><h3>ResearchGraph AI</h3><p>AI system for research knowledge and graph analysis.</p><div class="tags"><span class="tag-pill">Python</span><span class="tag-pill">AI</span></div><a class="link" href="https://github.com/reethu-s123/ResearchGraph-AI" target="_blank">View repository ↗</a></article>
+      <article class="card"><h3>Credit Card Fraud Detection ML</h3><p>Machine-learning fraud detection system.</p><div class="tags"><span class="tag-pill">Python</span><span class="tag-pill">Machine Learning</span></div><a class="link" href="https://github.com/reethu-s123/fraud-detection-ml" target="_blank">View repository ↗</a></article>
+      <article class="card"><h3>Voice Authentication System</h3><p>Biometric speaker verification using voice features and machine learning.</p><div class="tags"><span class="tag-pill">Python</span><span class="tag-pill">Librosa</span><span class="tag-pill">ML</span></div><a class="link" href="https://github.com/reethu-s123/voice-authentication-system" target="_blank">View repository ↗</a></article>
+    </div></div></section>
+
+    <section id="publications"><div class="container"><div class="header"><h2>[ PUBLICATIONS ]</h2><div class="header-line"></div></div><div class="grid">
+      <article class="card feature"><p class="meta">International Journal of Scientific Research in Engineering &amp; Management (IJSREM) · 3/4/2026</p><h3>Cognitive Growth or Cognitive Laziness? AI Tools in Student Education</h3><p>Peer-reviewed research on the impact of AI-powered educational tools on students’ cognitive development, including literature review, survey analysis, and responsible-AI learning frameworks.</p><a class="link" href="https://ijsrem.com/download/cognitive-growth-or-cognitive-laziness-ai-tools-in-student-education" target="_blank">Read paper ↗</a></article>
+      <article class="card feature"><p class="meta">International Journal of Novel Research and Development (IJNRD) · 9/9/2026</p><h3>Explainable Fertilizer Recommendation: An XGBoost–SHAP Framework with Semantic Knowledge Retrieval for Precision Agriculture</h3><p>Explainable fertilizer recommendation using XGBoost, SHAP, and Sentence-Transformer retrieval. Achieved 98.39% test accuracy and 99.27% ± 0.27% five-fold cross-validation accuracy.</p><a class="link" href="https://doi.org/10.56975/ijnrd.v11i9.328234" target="_blank">View DOI ↗</a></article>
+      <article class="card feature"><p class="meta">Resbee Publisher · 10/20/2026</p><h3>Social Media Behaviour and Perceptions of AI-Assisted Mental Health Monitoring: A Survey-Based Machine Learning Study</h3><p>Survey-based analysis of social media behaviour and AI-assisted mental health monitoring across 132 respondents, comparing five machine-learning classifiers.</p><a class="link" href="https://doi.org/10.46253/j.mr.v9i4.a1" target="_blank">View DOI ↗</a></article>
+    </div></div></section>
+
+    <section id="internship"><div class="container"><div class="header"><h2>[ INTERNSHIP ]</h2><div class="header-line"></div></div><article class="card internship"><p class="meta">Government of India — Ministry of Defence (DGQA), in association with GM University · 26 April 2026 – 20 June 2026</p><h3>SQAE Internship Completion Certificate — Digital Service Book Management System</h3><p>Completed the SQAE General Coordination, Planning, Communication &amp; Management Internship Programme. Developed a Digital Service Book Management System using Python, Streamlit, and MongoDB with employee registration, service records, leave and promotion management, document archiving, search, PDF generation, and secure authentication.</p><div class="tags"><span class="tag-pill">Python</span><span class="tag-pill">Streamlit</span><span class="tag-pill">MongoDB</span></div></article></div></section>
+
+    <section id="contact"><div class="container"><div class="header"><h2>[ INITIATE CONTACT ]</h2><div class="header-line"></div></div><div class="grid"><article class="card"><h3>Email</h3><p>reethushivkumarth@gmail.com</p><a class="link" href="mailto:reethushivkumarth@gmail.com">Send message ↗</a></article><article class="card"><h3>GitHub</h3><p>Explore all repositories and source code.</p><a class="link" href="https://github.com/reethu-s123" target="_blank">GitHub profile ↗</a></article></div></div></section>
+  </main>
+  <footer>© 2026 REETHU.DEV · BUILT WITH CODE &amp; INNOVATION</footer>
+</body>
 </html>
