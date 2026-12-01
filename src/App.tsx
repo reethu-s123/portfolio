@@ -4,10 +4,10 @@ import ThreeScene from './components/ThreeScene'
 import { bio } from './data/content'
 import { allProjects, internship, publications } from './data/portfolioExtras'
 
-export default function App(){
+export default function App() {
   return (
     <Layout>
-      <header className="hero">
+      <header id="home" className="hero">
         <div className="hero-content container">
           <div className="hero-text">
             <div className="hero-tag">[ WELCOME TO THE FUTURE ]</div>
@@ -28,50 +28,54 @@ export default function App(){
 
       <main>
         <section id="about" className="about container">
-          <div className="section-header"><h2 className="section-title">[ ABOUT ME ]</h2><div className="glitch-line"></div></div>
+          <div className="section-header"><h2 className="section-title">[ ABOUT ME ]</h2><div className="glitch-line" /></div>
           <div className="about-grid">
             <div className="about-card neon-border-cyan"><h3>Professional Summary</h3><p>{bio.summary}</p></div>
-            <div className="about-card neon-border-magenta"><h3>Core Skills</h3><ul>{bio.skills.map(s => <li key={s}>{s}</li>)}</ul></div>
+            <div className="about-card neon-border-magenta"><h3>Core Skills</h3><ul>{bio.skills.map(skill => <li key={skill}>{skill}</li>)}</ul></div>
             <div className="about-card neon-border-green"><h3>Education</h3><p>{bio.education}</p></div>
           </div>
         </section>
 
         <section id="projects" className="projects container">
-          <div className="section-header"><h2 className="section-title">[ PROJECTS & INNOVATIONS ]</h2><div className="glitch-line"></div></div>
+          <div className="section-header"><h2 className="section-title">[ PROJECTS & INNOVATIONS ]</h2><div className="glitch-line" /></div>
           <div className="projects-grid">
-            {allProjects.map(p => (
-              <article className="project-card neon-border-cyan" key={p.title}>
-                <div className="project-header"><h3>{p.title}</h3></div>
-                <p className="project-description">{p.description}</p>
-                <div className="project-tech">{p.tech.map(t => <span className="tech-tag neon-cyan" key={t}>{t}</span>)}</div>
-                {'url' in p && <a className="portfolio-link" href={p.url} target="_blank" rel="noreferrer">View repository ↗</a>}
+            {allProjects.map(project => (
+              <article className="project-card neon-border-cyan" key={project.title}>
+                <div className="project-header"><h3>{project.title}</h3></div>
+                <p className="project-description">{project.description}</p>
+                <div className="project-tech">{project.tech.map(technology => <span className="tech-tag neon-cyan" key={technology}>{technology}</span>)}</div>
+                {'url' in project && <a className="portfolio-link" href={project.url} target="_blank" rel="noreferrer">View repository ↗</a>}
               </article>
             ))}
           </div>
         </section>
 
         <section id="publications" className="portfolio-section container">
-          <div className="section-header"><h2 className="section-title">[ PUBLICATIONS ]</h2><div className="glitch-line"></div></div>
+          <div className="section-header"><h2 className="section-title">[ PUBLICATIONS ]</h2><div className="glitch-line" /></div>
           <div className="portfolio-card-grid">
-            {publications.map(p => <article className="portfolio-card neon-border-magenta" key={p.title}>
-              <p className="portfolio-meta">{p.venue} · {p.date}</p>
-              <h3>{p.title}</h3><p>{p.description}</p>
-              <a className="portfolio-link" href={p.url} target="_blank" rel="noreferrer">{p.linkLabel} ↗</a>
-            </article>)}
+            {publications.map(paper => (
+              <article className="portfolio-card neon-border-magenta" key={paper.title}>
+                <p className="portfolio-meta">{paper.venue} · {paper.date}</p>
+                <h3>{paper.title}</h3>
+                <p>{paper.description}</p>
+                <a className="portfolio-link" href={paper.url} target="_blank" rel="noreferrer">{paper.linkLabel} ↗</a>
+              </article>
+            ))}
           </div>
         </section>
 
         <section id="internship" className="portfolio-section container">
-          <div className="section-header"><h2 className="section-title">[ INTERNSHIP ]</h2><div className="glitch-line"></div></div>
+          <div className="section-header"><h2 className="section-title">[ INTERNSHIP ]</h2><div className="glitch-line" /></div>
           <article className="portfolio-card neon-border-green">
             <p className="portfolio-meta">{internship.organization} · {internship.dates}</p>
-            <h3>{internship.title}</h3><p>{internship.description}</p>
-            <div className="project-tech">{internship.tech.map(t => <span className="tech-tag neon-cyan" key={t}>{t}</span>)}</div>
+            <h3>{internship.title}</h3>
+            <p>{internship.description}</p>
+            <div className="project-tech">{internship.tech.map(technology => <span className="tech-tag neon-cyan" key={technology}>{technology}</span>)}</div>
           </article>
         </section>
 
         <section id="contact" className="contact container">
-          <div className="section-header"><h2 className="section-title">[ INITIATE CONTACT ]</h2><div className="glitch-line"></div></div>
+          <div className="section-header"><h2 className="section-title">[ INITIATE CONTACT ]</h2><div className="glitch-line" /></div>
           <div className="contact-grid">
             <div className="contact-card neon-border-cyan"><h3>EMAIL</h3><p>reethushivkumarth@gmail.com</p><a href="mailto:reethushivkumarth@gmail.com" className="contact-btn neon-cyan">SEND MESSAGE</a></div>
             <div className="contact-card neon-border-magenta"><h3>RESUME</h3><p>Download My CV</p><a href="#" download className="contact-btn neon-magenta">DOWNLOAD CV</a></div>
