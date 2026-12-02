@@ -1,5 +1,5 @@
 [build]
-  command = "echo Static portfolio ready"
+  command = "echo "Professional portfolio ready""
   publish = "."
 
 [[redirects]]
