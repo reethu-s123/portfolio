@@ -1,16 +1,17 @@
 import React, { useState } from 'react'
 
 const navigation = [
-  ['About', '#about'],
+  ['About Me', '#about'],
+  ['Tools', '#tools'],
+  ['Toolkits', '#toolkits'],
+  ['Education', '#education'],
+  ['Achievements', '#achievements'],
   ['Projects', '#projects'],
-  ['Resume', '#resume'],
   ['Research', '#publications'],
-  ['Experience', '#internship'],
 ]
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false)
-
   return (
     <div className="site-shell">
       <nav className="navbar" aria-label="Main navigation">
