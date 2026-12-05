@@ -1,19 +1,25 @@
-import React from 'react'
+import React, { useState } from 'react'
+
+const navigation = [
+  ['About', '#about'],
+  ['Projects', '#projects'],
+  ['Research', '#publications'],
+  ['Experience', '#internship'],
+]
 
 export default function Layout({ children }: { children: React.ReactNode }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+
   return (
-    <div>
-      <nav className="navbar">
+    <div className="site-shell">
+      <nav className="navbar" aria-label="Main navigation">
         <div className="nav-container container">
-          <a className="nav-logo" href="#home" aria-label="Reethu home"><span className="logo-icon">&lt;/&gt;</span><span className="logo-text">REETHU.DEV</span></a>
-          <ul className="nav-menu">
-            <li><a href="#home" className="nav-link">HOME</a></li>
-            <li><a href="#about" className="nav-link">ABOUT</a></li>
-            <li><a href="#projects" className="nav-link">PROJECTS</a></li>
-            <li><a href="#publications" className="nav-link">PUBLICATIONS</a></li>
-            <li><a href="#internship" className="nav-link">INTERNSHIP</a></li>
-            <li><a href="#contact" className="nav-link">CONTACT</a></li>
-          </ul>
+          <a className="nav-logo" href="#home" aria-label="Reethu home"><span className="logo-icon">r.</span><span>REETHU S.</span></a>
+          <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}><span /><span /></button>
+          <div className={`nav-menu${menuOpen ? ' is-open' : ''}`}>
+            {navigation.map(([label, href]) => <a href={href} key={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
+            <a className="nav-contact" href="#contact" onClick={() => setMenuOpen(false)}>Let’s talk <span>↗</span></a>
+          </div>
         </div>
       </nav>
       {children}

@@ -19,7 +19,7 @@ function FloatingMesh(){
   return (
     <mesh ref={ref} castShadow position={[0,0,0]}>
       <icosahedronGeometry args={[1.2, 3]} />
-      <MeshWobbleMaterial factor={0.6} speed={1.2} color="#2dd4bf" emissive="#022b35"/>
+      <MeshWobbleMaterial factor={0.6} speed={1.2} color="#b7c9a2" emissive="#35402f" />
     </mesh>
   )
 }
@@ -31,14 +31,11 @@ export default function ThreeScene(){
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    // Only render <Canvas> on the client to avoid hydration/SSR issues
     setMounted(true)
-
     setIsMobile(window.innerWidth < 720)
     const onResize = () => setIsMobile(window.innerWidth < 720)
     window.addEventListener('resize', onResize)
 
-    // Check if a local model exists at /assets/model.glb and avatar at /assets/avatar.png
     let cancelled = false
     Promise.all([
       fetch('/assets/model.glb', { method: 'HEAD' }).catch(() => ({ ok: false })),
@@ -48,13 +45,10 @@ export default function ThreeScene(){
       if(cancelled) return
       setHasModel(m && (m as any).ok)
       setHasAvatar(a && (a as any).ok)
-
-      // As a fallback, proactively attempt to load the avatar image (some CDNs block HEAD)
       if(!(a && (a as any).ok)){
         const img = new Image()
         img.src = '/assets/avatar.png'
         img.onload = () => { if(!cancelled) setHasAvatar(true) }
-        img.onerror = () => { /* ignore */ }
       }
     })
 
@@ -64,43 +58,15 @@ export default function ThreeScene(){
     }
   }, [])
 
-  // If not mounted yet, render a visible placeholder so the layout reserves space
-  if (!mounted) {
-    return (
-      <div className="three-canvas" style={{minHeight: 420}}>
-        <div style={{display:'flex',alignItems:'center',justifyContent:'center',height:'100%',color:'#94a3b8'}}>
-          Loading interactive hero...
-        </div>
-      </div>
-    )
-  }
+  if (!mounted) return <div className="three-canvas" aria-hidden="true" />
 
   return (
-    <div className="three-canvas" role="img" aria-label="Interactive avatar">
+    <div className="three-canvas" role="img" aria-label="Stylized interactive 3D avatar">
       <Canvas shadows dpr={Math.min(2, typeof window !== 'undefined' ? window.devicePixelRatio : 1)} camera={{ position: [0, 0, 5], fov: 50 }}>
-        <ambientLight intensity={0.8} />
-        <directionalLight position={[5, 5, 5]} intensity={0.8} castShadow />
-        <Suspense fallback={<Html center>Loading 3D...</Html>}>
-          {/* Debug overlay inside canvas to show status in production if needed */}
-          <Html center style={{pointerEvents:'none'}}>
-            <div style={{background:'rgba(0,0,0,0.4)',padding:'6px 10px',borderRadius:6,fontSize:12,color:'#cbd5e1'}}>3D: {hasModel ? 'model' : hasAvatar ? 'avatar' : 'procedural'}</div>
-          </Html>
-
-          {hasModel ? (
-            <ModelLoader src={'/assets/model.glb'} />
-          ) : hasAvatar ? (
-            <>
-              <FloatingMesh />
-              <AvatarPlane src={'/assets/avatar.png'} position={[1.4, -0.1, 0]} scale={1.0} />
-            </>
-          ) : (
-            <>
-              {/* decorative floating mesh behind the head for visual interest */}
-              <FloatingMesh />
-              {/* interactive procedural head positioned slightly right */}
-              <InteractiveHead position={[1.4, -0.1, 0]} scale={1.0} />
-            </>
-          )}
+        <ambientLight intensity={0.9} />
+        <directionalLight position={[5, 5, 5]} intensity={1} castShadow />
+        <Suspense fallback={<Html center>Loading avatar…</Html>}>
+          {hasModel ? <ModelLoader src="/assets/model.glb" /> : hasAvatar ? <><FloatingMesh /><AvatarPlane src="/assets/avatar.png" position={[1.4, -0.1, 0]} scale={1.0} /></> : <><FloatingMesh /><InteractiveHead position={[1.4, -0.1, 0]} scale={1.0} /></>}
         </Suspense>
         {!isMobile && <OrbitControls enablePan={false} enableZoom={false} />}
       </Canvas>
