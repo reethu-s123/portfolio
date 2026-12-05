@@ -8,7 +8,6 @@ const roles = ['Python developer', 'automation builder', 'curious problem solver
 
 function useTypingRole() {
   const [role, setRole] = useState('')
-
   useEffect(() => {
     let roleIndex = 0
     let characterIndex = 0
@@ -32,7 +31,6 @@ function useTypingRole() {
     timeout = setTimeout(tick, 420)
     return () => clearTimeout(timeout)
   }, [])
-
   return role
 }
 
@@ -63,9 +61,12 @@ export default function App() {
             </div>
             <div className="hero-proof"><span>Python</span><i /> <span>Software</span><i /> <span>Always learning</span></div>
           </div>
-          <div className="hero-art" onPointerDown={makeRipple} aria-label="Interactive illustrated avatar. Click or tap to make a ripple.">
+
+          <div className="hero-art" onPointerDown={makeRipple} aria-label="Portrait of Reethu. Click or tap to make a ripple.">
             <div className="art-label"><span>01 — A LITTLE ABOUT ME</span><span>✳</span></div>
-            <div className="avatar-frame"><div className="avatar-halo" /><ThreeScene />
+            <div className="avatar-frame">
+              <div className="avatar-halo" />
+              <img className="avatar-photo" src="/assets/avatar.png" alt="Stylized portrait of Reethu S" />
               {ripples.map(ripple => <span className="water-ripple" key={ripple.id} style={{ left: ripple.x, top: ripple.y }} />)}
             </div>
             <div className="avatar-note"><span className="note-mark">✦</span><span>Curious by nature.<br /><strong>Developer by choice.</strong></span></div>
@@ -84,31 +85,16 @@ export default function App() {
           </div>
         </section>
 
-        <section id="projects" className="section projects-section">
-          <div className="container">
-            <div className="section-heading"><div><p className="eyebrow">02 / THINGS I’VE MADE</p><h2>Small steps.<br /><span>Real-world thinking.</span></h2></div><p className="section-aside">A selection of projects where I put ideas into practice and learned by building.</p></div>
-            <div className="projects-grid">{allProjects.map((project, index) => (
-              <article className="project-card" key={project.title}>
-                <div className="project-card-top"><span className="card-index">PROJECT / {String(index + 1).padStart(2, '0')}</span><span className="project-arrow">↗</span></div>
-                <h3>{project.title}</h3><p>{project.description}</p>
-                <div className="project-tags">{project.tech.map(technology => <span className="tech-tag" key={technology}>{technology}</span>)}</div>
-                {'url' in project && <a className="text-link" href={project.url} target="_blank" rel="noreferrer">View repository <span>↗</span></a>}
-              </article>
-            ))}</div>
-          </div>
-        </section>
-
-        <section id="publications" className="section container">
-          <div className="section-heading"><div><p className="eyebrow">03 / RESEARCH & IDEAS</p><h2>Curiosity, <span>in print.</span></h2></div><p className="section-aside">Exploring the questions behind technology and its impact on people.</p></div>
-          <div className="publication-list">{publications.map((paper, index) => (
-            <article className="publication-card" key={paper.title}><span className="publication-number">0{index + 1}</span><div><p className="card-index">{paper.venue} · {paper.date}</p><h3>{paper.title}</h3><p>{paper.description}</p></div><a className="publication-link" href={paper.url} target="_blank" rel="noreferrer" aria-label={`${paper.linkLabel}: ${paper.title}`}>↗</a></article>
+        <section id="projects" className="section projects-section"><div className="container">
+          <div className="section-heading"><div><p className="eyebrow">02 / THINGS I’VE MADE</p><h2>Small steps.<br /><span>Real-world thinking.</span></h2></div><p className="section-aside">A selection of projects where I put ideas into practice and learned by building.</p></div>
+          <div className="projects-grid">{allProjects.map((project, index) => (
+            <article className="project-card" key={project.title}><div className="project-card-top"><span className="card-index">PROJECT / {String(index + 1).padStart(2, '0')}</span><span className="project-arrow">↗</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="project-tags">{project.tech.map(technology => <span className="tech-tag" key={technology}>{technology}</span>)}</div>{'url' in project && <a className="text-link" href={project.url} target="_blank" rel="noreferrer">View repository <span>↗</span></a>}</article>
           ))}</div>
-        </section>
-
-        <section id="internship" className="section experience-section"><div className="container">
-          <div className="section-heading"><div><p className="eyebrow">04 / EXPERIENCE</p><h2>Learning by <span>doing.</span></h2></div></div>
-          <article className="experience-card"><div className="experience-date"><span>INTERNSHIP</span><strong>2026</strong></div><div className="experience-content"><p className="card-index">{internship.organization} · {internship.dates}</p><h3>{internship.title}</h3><p>{internship.description}</p><div className="project-tags">{internship.tech.map(technology => <span className="tech-tag" key={technology}>{technology}</span>)}</div></div></article>
         </div></section>
+
+        <section id="publications" className="section container"><div className="section-heading"><div><p className="eyebrow">03 / RESEARCH & IDEAS</p><h2>Curiosity, <span>in print.</span></h2></div><p className="section-aside">Exploring the questions behind technology and its impact on people.</p></div><div className="publication-list">{publications.map((paper, index) => (<article className="publication-card" key={paper.title}><span className="publication-number">0{index + 1}</span><div><p className="card-index">{paper.venue} · {paper.date}</p><h3>{paper.title}</h3><p>{paper.description}</p></div><a className="publication-link" href={paper.url} target="_blank" rel="noreferrer" aria-label={`${paper.linkLabel}: ${paper.title}`}>↗</a></article>))}</div></section>
+
+        <section id="internship" className="section experience-section"><div className="container"><div className="section-heading"><div><p className="eyebrow">04 / EXPERIENCE</p><h2>Learning by <span>doing.</span></h2></div></div><article className="experience-card"><div className="experience-date"><span>INTERNSHIP</span><strong>2026</strong></div><div className="experience-content"><p className="card-index">{internship.organization} · {internship.dates}</p><h3>{internship.title}</h3><p>{internship.description}</p><div className="project-tags">{internship.tech.map(technology => <span className="tech-tag" key={technology}>{technology}</span>)}</div></div></article></div></section>
 
         <section id="contact" className="contact-section container"><div className="contact-card"><div><p className="eyebrow">05 / YOUR NEXT TEAMMATE?</p><h2>Let’s make<br /><span>good things happen.</span></h2><p>Looking for a motivated junior developer? I’d love to hear what your team is building.</p></div><div className="contact-actions"><a className="button button-light" href="mailto:reethushivkumarth@gmail.com">Say hello <span>↗</span></a><a className="contact-social" href="https://github.com/reethu-s123" target="_blank" rel="noreferrer">Find me on GitHub ↗</a></div><span className="contact-spark" aria-hidden="true">✳</span></div></section>
       </main>
