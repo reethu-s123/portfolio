@@ -18,6 +18,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}><span /><span /></button>
           <div className={`nav-menu${menuOpen ? ' is-open' : ''}`}>
             {navigation.map(([label, href]) => <a href={href} key={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
+            <a href="/resume.html" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>Resume ↗</a>
             <a className="nav-contact" href="#contact" onClick={() => setMenuOpen(false)}>Let’s talk <span>↗</span></a>
           </div>
         </div>
